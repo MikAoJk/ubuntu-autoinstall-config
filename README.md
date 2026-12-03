@@ -33,5 +33,5 @@ sudo cp autoinstall.yaml .
 sudo xorriso -as mkisofs -r -V "My AutoInstall Ubuntu Image" -o ../custom-ubuntu.iso \
 -J -l -b boot/grub/i386-pc/eltorito.img -c boot.catalog -no-emul-boot -boot-load-size 4 -boot-info-table .
 ```
-8. Create a bootable USB flash drive with [an image writer](https://ubuntu.com/desktop/docs/en/latest/how-to/create-a-bootable-usb-stick/)
-9. Boot your laptop or PC from the USB flash drive
+8. Create a bootable USB flash drive with this guide: [create-a-bootable-usb-stick](https://ubuntu.com/desktop/docs/en/latest/how-to/create-a-bootable-usb-stick/?_gl=1*1nwiuw0*_gcl_au*MTY3NjMxNDM0Ni4xNzkwODYyNTYwLjEwODcxNzQ3ODQuMTc5NjI4MjE2OC4xNzk2Mjg2NTQzLjE2Mzk0MzgxMS4xNzk2MjgyMTY4LjE3OTYyODY1NDM.)
+9. Boot your laptop or PC from the USB flash drive profit!!
