@@ -8,30 +8,16 @@ sudo apt install xorriso
 ```
 2. Download the ISO Image
 https://ubuntu.com/download/desktop
-3. Set Up A Working Director
+3. Create the Custom ISO 
 > [!NOTE]
-> remeber to change Downloads/ubuntu-26.04.1-desktop-amd64.iso to where your iso image from step 2 is 
+> Change the input ISO path to match your download. Run this command from the repository root, or replace `autoinstall.yaml` with the path to your file.
 ``` bash
-mkdir myiso && cp Downloads/ubuntu-26.04.1-desktop-amd64.iso myiso/
+xorriso -indev ~/Downloads/ubuntu-26.04.1-desktop-amd64.iso \
+  -outdev custom-ubuntu.iso \
+  -volid "My AutoInstall Ubuntu Image" -joliet on \
+  -map autoinstall.yaml /autoinstall.yaml \
+  -boot_image any replay
 ```
-4. Mount the ISO Image
-``` bash
-cd myiso/ && mkdir isomount && sudo mount -o loop ubuntu-24.04.1-desktop-amd64.iso isomount
-```
-5. Extract the ISO Contents
-``` bash
-rsync -a isomount/ extracted
-```
-6. Copy the Autoinstall YAML File
-> [!NOTE]
-> remeber to change autoinstall.yaml to where your autoinstall file is
-``` bash
-sudo cp autoinstall.yaml .
-```
-7. Repackage the Modified ISO
-``` bash
-sudo xorriso -as mkisofs -r -V "My AutoInstall Ubuntu Image" -o ../custom-ubuntu.iso \
--J -l -b boot/grub/i386-pc/eltorito.img -c boot.catalog -no-emul-boot -boot-load-size 4 -boot-info-table .
-```
-8. Create a bootable USB flash drive with this guide: [create-a-bootable-usb-stick](https://ubuntu.com/desktop/docs/en/latest/how-to/create-a-bootable-usb-stick/?_gl=1*1nwiuw0*_gcl_au*MTY3NjMxNDM0Ni4xNzkwODYyNTYwLjEwODcxNzQ3ODQuMTc5NjI4MjE2OC4xNzk2Mjg2NTQzLjE2Mzk0MzgxMS4xNzk2MjgyMTY4LjE3OTYyODY1NDM.)
-9. Boot your laptop or PC from the USB flash drive profit!!
+
+4. Create a bootable USB flash drive with [an image writer](https://ubuntu.com/desktop/docs/en/latest/how-to/create-a-bootable-usb-stick/)
+5. Boot your laptop or PC from the USB flash drive
