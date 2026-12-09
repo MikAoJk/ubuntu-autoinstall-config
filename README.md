@@ -13,7 +13,7 @@ https://ubuntu.com/download/desktop
 > Change the input ISO path to match your download. Run this command from the repository root, or replace `autoinstall.yaml` with the path to your file.
 ``` bash
 xorriso -indev ~/Downloads/ubuntu-26.04.1-desktop-amd64.iso \
-  -outdev custom-ubuntu.iso \
+  -outdev custom-ubuntu-26.04.1-desktop-amd64.iso \
   -volid "My AutoInstall Ubuntu Image" -joliet on \
   -map autoinstall.yaml /autoinstall.yaml \
   -boot_image any replay
