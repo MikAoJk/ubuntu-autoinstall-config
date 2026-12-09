@@ -61,12 +61,6 @@ autoinstall:
     - name: dotnet
       channel: latest/stable
       classic: true
-    - name: dotnet-sdk-90
-      channel: latest/stable
-    - name: dotnet-runtime-90
-      channel: latest/stable
-    - name: aspnetcore-runtime-90
-      channel: latest/stable
     - name: intellij-idea
       channel: latest/stable
       classic: true
