@@ -98,9 +98,6 @@ autoinstall:
         add_repository docker \
           https://download.docker.com/linux/ubuntu/gpg \
           https://download.docker.com/linux/ubuntu "$VERSION_CODENAME" stable
-        add_repository google-chrome \
-          https://dl.google.com/linux/linux_signing_key.pub \
-          https://dl.google.com/linux/chrome-stable/deb stable main
         add_repository google-cloud-sdk \
           https://packages.cloud.google.com/apt/doc/apt-key.gpg \
           https://packages.cloud.google.com/apt cloud-sdk main
@@ -111,7 +108,7 @@ autoinstall:
         DEBIAN_FRONTEND=noninteractive apt-get install -y \
           docker-ce docker-ce-cli containerd.io \
           docker-buildx-plugin docker-compose-plugin \
-          google-chrome-stable google-cloud-cli k6
+          google-cloud-cli k6
       '
   user-data:
     write_files:
