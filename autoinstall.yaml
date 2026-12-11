@@ -58,22 +58,13 @@ autoinstall:
       channel: latest/stable
     - name: hwctl
       channel: latest/stable/ubuntu-26.04
-    - name: dotnet
-      channel: latest/stable
-      classic: true
     - name: intellij-idea
       channel: latest/stable
       classic: true
     - name: rustrover
       channel: latest/stable
       classic: true
-    - name: libreoffice
-      channel: latest/stable
-    - name: pinta
-      channel: latest/stable
     - name: slack
-      channel: latest/stable
-    - name: spotify
       channel: latest/stable
   late-commands:
     - |
@@ -98,11 +89,14 @@ autoinstall:
         add_repository k6 \
           https://dl.k6.io/key.gpg \
           https://dl.k6.io/deb stable main
+        add_repository nais \
+          https://europe-north1-apt.pkg.dev/doc/repo-signing-key.gpg \
+          https://europe-north1-apt.pkg.dev/projects/nais-io nais-ppa main
         apt-get update --error-on=any
         DEBIAN_FRONTEND=noninteractive apt-get install -y \
           docker-ce docker-ce-cli containerd.io \
           docker-buildx-plugin docker-compose-plugin \
-          google-cloud-cli k6
+          google-cloud-cli k6 naisdevice
       '
   user-data:
     write_files:
@@ -122,7 +116,7 @@ autoinstall:
 
           [org/gnome/shell]
           enabled-extensions=['ding@rastersoft.com', 'ubuntu-dock@ubuntu.com', 'tiling-assistant@ubuntu.com']
-          favorite-apps=['firefox_firefox.desktop', 'org.gnome.Nautilus.desktop', 'snap-store_snap-store.desktop', 'org.gnome.Ptyxis.desktop', 'slack_slack.desktop', 'intellij-idea_intellij-idea.desktop', 'rustrover_rustrover.desktop', 'net.nokyan.Resources.desktop', 'org.gnome.Settings.desktop', 'spotify_spotify.desktop']
+          favorite-apps=['firefox_firefox.desktop', 'org.gnome.Nautilus.desktop', 'snap-store_snap-store.desktop', 'org.gnome.Ptyxis.desktop', 'naisdevice.desktop', 'slack_slack.desktop', 'intellij-idea_intellij-idea.desktop', 'rustrover_rustrover.desktop', 'net.nokyan.Resources.desktop', 'org.gnome.Settings.desktop']
       - path: /usr/local/bin/setup-development-tools
         permissions: "0755"
         content: |
